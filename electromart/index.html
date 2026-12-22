@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone | Electronic Components</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<section id="authScreen" class="auth-screen">
+  <div class="auth-brand">
+    <h1>Shop<span>Zone</span></h1>
+    <p>Your Electronic Components Store</p>
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
+         alt="Electronic circuit board">
+  </div>
+
+  <div class="auth-panel">
+    <div id="loginBox">
+      <h2>Welcome Back!</h2>
+      <p>Login to continue shopping.</p>
+
+      <form id="loginForm">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+
+        <button class="primary full">Login</button>
+      </form>
+
+      <p>Don't have an account?
+        <button class="link-btn" onclick="toggleAuth('register')">
+          Register here
+        </button>
+      </p>
+    </div>
+
+    <div id="registerBox" hidden>
+      <h2>Create Account</h2>
+      <p>Join ShopZone today.</p>
+
+      <form id="registerForm">
+        <label>Full Name</label>
+        <input id="registerName" required>
+
+        <label>Email</label>
+        <input type="email" id="registerEmail" required>
+
+        <label>Password</label>
+        <input type="password" id="registerPassword"
+               minlength="6" required>
+
+        <button class="primary full">Create Account</button>
+      </form>
+
+      <p>Already registered?
+        <button class="link-btn" onclick="toggleAuth('login')">
+          Login here
+        </button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP APPLICATION -->
+<div id="shopApp" hidden>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="side-logo">Shop<span>Zone</span></h2>
+    <p class="side-subtitle">COMPONENT STORE</p>
+
+    <p class="side-heading">MAIN MENU</p>
+
+    <button onclick="showPage('home')">⌂ Home</button>
+    <button onclick="showPage('products')">▦ All Components</button>
+
+    <p class="side-heading">CATEGORIES</p>
+
+    <button onclick="filterCategory('Resistors')">Resistors</button>
+    <button onclick="filterCategory('Capacitors')">Capacitors</button>
+    <button onclick="filterCategory('IC Chips')">IC Chips</button>
+    <button onclick="filterCategory('Microcontrollers')">Microcontrollers</button>
+    <button onclick="filterCategory('Transistors')">Transistors</button>
+    <button onclick="filterCategory('Diodes')">Diodes & LEDs</button>
+    <button onclick="filterCategory('Sensors')">Sensors</button>
+    <button onclick="filterCategory('Arduino Boards')">Arduino Boards</button>
+    <button onclick="filterCategory('Breadboards')">Breadboards</button>
+    <button onclick="filterCategory('Other Components')">Other Components</button>
+
+    <p class="side-heading">MY ACCOUNT</p>
+
+    <button onclick="showPage('cart')">🛒 Shopping Cart
+      (<span id="cartCount">0</span>)</button>
+    <button onclick="showPage('account')">♙ My Account</button>
+    <button onclick="showPage('account')">▤ Order History</button>
+    <button onclick="showPage('tracking')">⌕ Track Orders</button>
+
+    <button class="logout-btn" onclick="logout()">↪ Logout</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-area">
+
+    <header class="topbar">
+      <div>
+        <h2>Electronic Components</h2>
+        <p>Everything you need for your electronics projects.</p>
+      </div>
+
+      <div class="user-info">
+        <span id="welcomeUser"></span>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- HOME -->
+      <section id="home" class="page">
+        <div class="hero">
+          <div>
+            <span class="tag">SHOPZONE ELECTRONICS</span>
+            <h1>Build Your Ideas<br>With The Right Components.</h1>
+            <p>Explore quality electronic components for your projects.</p>
+            <button class="primary" onclick="showPage('products')">
+              Explore Components →
+            </button>
+          </div>
+
+          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900"
+               alt="Electronics engineering">
+        </div>
+
+        <h2>Popular Categories</h2>
+        <div class="category-grid">
+          <button onclick="filterCategory('Resistors')">Resistors</button>
+          <button onclick="filterCategory('Capacitors')">Capacitors</button>
+          <button onclick="filterCategory('IC Chips')">IC Chips</button>
+          <button onclick="filterCategory('Sensors')">Sensors</button>
+          <button onclick="filterCategory('Arduino Boards')">Arduino</button>
+          <button onclick="filterCategory('Breadboards')">Breadboards</button>
+        </div>
+
+        <h2>Featured Components</h2>
+        <div id="featuredProducts" class="product-grid"></div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="products" class="page" hidden>
+        <h1>All Electronic Components</h1>
+
+        <div class="filter-bar">
+          <input id="searchInput"
+                 placeholder="Search components..."
+                 oninput="renderProducts()">
+
+          <select id="categoryFilter" onchange="renderProducts()">
+            <option value="All">All Categories</option>
+            <option>Resistors</option>
+            <option>Capacitors</option>
+            <option>IC Chips</option>
+            <option>Microcontrollers</option>
+            <option>Transistors</option>
+            <option>Diodes</option>
+            <option>Sensors</option>
+            <option>Arduino Boards</option>
+            <option>Breadboards</option>
+            <option>Other Components</option>
+          </select>
+
+          <select id="sortFilter" onchange="renderProducts()">
+            <option value="default">Default</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div id="productList" class="product-grid"></div>
+      </section>
+
+      <!-- CART -->
+      <section id="cart" class="page" hidden>
+        <h1>Shopping Cart</h1>
+        <div id="cartItems"></div>
+
+        <div class="total-box">
+          <h2>Order Summary</h2>
+          <p>Subtotal: <span id="subtotal">₹0</span></p>
+          <p>Delivery: Free</p>
+          <h2>Total: <span id="cartTotal">₹0</span></h2>
+          <button class="primary" onclick="checkout()">
+            Proceed to Checkout
+          </button>
+        </div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section id="account" class="page" hidden>
+        <h1>My Account</h1>
+        <div id="accountInfo" class="account-card"></div>
+        <h2>My Order History</h2>
+        <div id="orderHistory"></div>
+      </section>
+
+      <!-- CHECKOUT -->
+      <section id="checkout" class="page" hidden>
+        <h1>Checkout</h1>
+        <div class="checkout-card">
+          <form id="checkoutForm">
+            <label>Full Name</label>
+            <input id="customerName" required>
+
+            <label>Mobile Number</label>
+            <input id="customerPhone" type="tel"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Email</label>
+            <input id="customerEmail" type="email" required>
+
+            <label>Delivery Address</label>
+            <textarea id="customerAddress" required></textarea>
+
+            <label>Payment Method</label>
+            <select id="paymentMethod">
+              <option value="COD">Cash on Delivery (Demo)</option>
+              <option value="DEMO">Online Payment (Demo)</option>
+            </select>
+
+            <div id="checkoutSummary"></div>
+
+            <button class="primary full">Place Order</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TRACKING -->
+      <section id="tracking" class="page" hidden>
+        <h1>Track Your Order</h1>
+        <div class="checkout-card">
+          <label>Enter Order ID</label>
+          <input id="trackingId" placeholder="Enter Order ID">
+          <button class="primary" onclick="trackOrder()">Track Order</button>
+          <div id="trackingResult"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
